@@ -8,7 +8,13 @@ from .config import TOKEN_VAR, LegionError
 from .github import command
 from .vm import VmProvider
 
-FETCH = "fetch('https://example.com').then(() => process.exit(0), () => process.exit(7))"
+# Exits with 7 if blocked: either no connection, or microsandbox's own 403.
+FETCH = """
+fetch('https://example.com')
+  .then(r => r.json())
+  .then(body => body.code === 'network_policy_denied', error => !(error instanceof SyntaxError))
+  .then(blocked => process.exit(blocked ? 7 : 0))
+"""
 SCHEMA = {
     "type": "object",
     "properties": {"word": {"type": "string"}},

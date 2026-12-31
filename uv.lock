@@ -45,7 +45,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "microsandbox", specifier = ">=0.7.8" },
+    { name = "microsandbox", specifier = ">=0.8.7,<0.9" },
     { name = "pydantic", specifier = ">=2.12" },
 ]
 
@@ -54,14 +54,25 @@ dev = [{ name = "pytest", specifier = ">=9.2.0" }]
 
 [[package]]
 name = "microsandbox"
-version = "0.7.8"
+version = "0.8.7"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "microsandbox-core" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/47/05/82703c7e73d2d5d1e69e6aa9a6513215267b08d8a124092da491a320c9e3/microsandbox-0.8.7-cp310-abi3-macosx_14_0_arm64.whl", hash = "sha256:bd5531770d2b4b4e1feac6a77dc69d28070723039337867302322f2aac455f3b", size = 53575671, upload-time = "2026-12-19T07:31:56.312Z" },
+    { url = "https://files.pythonhosted.org/packages/da/9b/32a0bb2ca511daa753c65b9466ce1a4a19b6cc0ae5165d0bb64e71da9e02/microsandbox-0.8.7-cp310-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:4b8a49d42db73ae0a6430f92441573e62a9e75ae7848bd015ddf5e56f8565348", size = 57259088, upload-time = "2026-12-24T02:51:58.834Z" },
+    { url = "https://files.pythonhosted.org/packages/7e/43/07e981c10d61fe10b69b3e5cb3e9d2e27d6c75557c3892a91a289661be53/microsandbox-0.8.7-cp310-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:1660a208b54b1afd1928725eca59c44915776ef4f2be445f37374181f698bc2c", size = 56304264, upload-time = "2026-12-24T02:52:04.279Z" },
+    { url = "https://files.pythonhosted.org/packages/fa/77/978b5804a6dee8a404fde6852a6b36c0baaa89779ad9e1b6f52697ca54ee/microsandbox-0.8.7-cp310-abi3-win_amd64.whl", hash = "sha256:610ca4b8b5a029996bb07cbf89d3b8e6168ada651e739ea166c0d9b2b04a2e4b", size = 52508405, upload-time = "2026-12-24T02:52:10.796Z" },
+    { url = "https://files.pythonhosted.org/packages/89/24/a1360f7a4ddab2df56c0219487fa91161402f62e54dccc6f77733574eac8/microsandbox-0.8.7-cp310-abi3-win_arm64.whl", hash = "sha256:d103fb4e924a42f4624f29902035e24a71fcbc1e1c180faf8e1d1aa7886d3795", size = 53705295, upload-time = "2026-12-24T02:52:16.172Z" },
+]
+
+[[package]]
+name = "microsandbox-core"
+version = "0.8.7"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/41/d0/a738e7092da54b67bc7b1b7572d822e035d1a312deeeb61be348a5f039c6/microsandbox-0.7.8-cp310-abi3-macosx_11_0_arm64.whl", hash = "sha256:456e10334a0d20c21a1731d8fb1fc8837508b5e397d08ebf17e83bc69d65e075", size = 45555766, upload-time = "2026-10-09T16:58:22.905Z" },
-    { url = "https://files.pythonhosted.org/packages/3b/59/98c3cb6c1d94d38bb322fcbb26ce12c7499a2103b68aa928b7ef685b00d2/microsandbox-0.7.8-cp310-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:74a151a7748dc34ac806fe4a17640d6334201201f371d6b585af81351629d53c", size = 48300627, upload-time = "2026-10-09T16:58:28.072Z" },
-    { url = "https://files.pythonhosted.org/packages/93/47/54b66fc7b5fdbb510a55a5ed7f095413e645374f22246095caa2a9790048/microsandbox-0.7.8-cp310-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:b7a34876693785a664c864b1920bf413d78f3503a74ca39ea06a551c42fa5b62", size = 46229772, upload-time = "2026-10-09T16:58:32.366Z" },
-    { url = "https://files.pythonhosted.org/packages/a9/c1/4dfe280531c584a416bf5c0e199d91fe6cd08197a7407c8ea10fb3809bf0/microsandbox-0.7.8-cp310-abi3-win_amd64.whl", hash = "sha256:88b93927ab5ba94bec43d0fde3fbe7a263646a602a6b6f17350c6c66ef89320d", size = 43192980, upload-time = "2026-10-09T16:58:37.054Z" },
-    { url = "https://files.pythonhosted.org/packages/5a/79/0bcbcaf4f552810ad0cbc534ef45e2d0b42ee88b1cd6cb6964e5d21ee704/microsandbox-0.7.8-cp310-abi3-win_arm64.whl", hash = "sha256:64a9151bba37c4314d62b850dc4d5d2be27ee675c170e322bde4db121ab54509", size = 45530732, upload-time = "2026-10-09T16:58:41.193Z" },
+    { url = "https://files.pythonhosted.org/packages/ce/ae/8fa64d0bfe9a534ab18e3a09f2eb16398e0d95b28f4145869854096d6594/microsandbox_core-0.8.7-py3-none-any.whl", hash = "sha256:2d36cf040a0019d380cc9f2f668f0867a2629d8bbe483be3c61c903f67feb527", size = 44325, upload-time = "2026-12-19T07:31:30.351Z" },
 ]
 
 [[package]]

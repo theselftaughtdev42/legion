@@ -102,6 +102,8 @@ def test_microsandbox_options():
     policy = options["network"]._to_dict()["custom_policy"]
     assert policy["default_egress"] == "deny"
     assert [r.get("destination") for r in policy["rules"]] == ["host", "host", "api.anthropic.com"]
+    assert options["intercept_tls"] is True
+    assert options["security"] == "restricted"
     secret = options["secrets"][0]._to_dict()
     assert secret["allow"] == ["api.anthropic.com"]
     assert secret["substitution"] == {"header_fields": ["authorization"]}

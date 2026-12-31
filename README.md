@@ -37,7 +37,7 @@ Refining an existing issue replaces its title and body with the spec. The origin
 
 - `api.anthropic.com`, plus any `--allow-host` given to `legion repo add`. Nothing else.
 - A read-only mirror of the repo. It never gets GitHub credentials; Legion talks to GitHub from the host.
-- A placeholder instead of your Claude token. microsandbox swaps in the real one on the way to Anthropic.
+- A placeholder instead of your Claude token. microsandbox swaps in the real one on the way to Anthropic, and keeps its copy in your OS credential store.
 
 State lives in `~/.legion` (override with `LEGION_HOME`).
 

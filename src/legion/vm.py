@@ -8,6 +8,7 @@ from typing import Protocol
 from .config import TOKEN_VAR, LegionError
 
 CLAUDE_API = "api.anthropic.com"
+STOP_TIMEOUT = 30
 
 
 @dataclass
@@ -88,11 +89,13 @@ class MicrosandboxVm:
             await self.sandbox.fs.write(path, text.encode())
 
     async def stop(self) -> None:
-        from microsandbox import SandboxNotRunningError
+        from microsandbox import SandboxNotRunningError, StopTimeoutError
 
         with _errors("Couldn't stop the VM"):
             try:
-                await self.sandbox.stop()
+                await self.sandbox.stop(timeout=STOP_TIMEOUT)
+            except StopTimeoutError:
+                await self.sandbox.kill()
             except SandboxNotRunningError:
                 pass
 
@@ -109,6 +112,7 @@ def create_options(spec: VmSpec) -> dict:
         Rule,
         Secret,
         SecretSubstitution,
+        SecurityProfile,
         Volume,
     )
 
@@ -148,21 +152,31 @@ def create_options(spec: VmSpec) -> dict:
             for guest, (host, readonly) in spec.mounts.items()
         },
         "network": network,
+        # Hostname rules only match HTTPS that microsandbox can inspect.
+        "intercept_tls": spec.allow_hosts is not None,
+        "security": SecurityProfile.RESTRICTED,
         "secrets": secrets,
     }
 
 
 class Microsandbox:
     async def open(self, spec: VmSpec) -> Vm:
-        from microsandbox import Sandbox, SandboxNotFoundError
+        from microsandbox import ModificationPolicy, Sandbox, SandboxNotFoundError
 
         with _errors(f"Couldn't start VM {spec.name}"):
             try:
-                handle = await Sandbox.get(spec.name)
+                sandbox = await Sandbox.get(spec.name)
             except SandboxNotFoundError:
                 sandbox = await Sandbox.create(spec.name, **create_options(spec))
             else:
-                sandbox = await handle.connect_or_start()
+                if spec.claude_token:
+                    # The VM keeps the token it was created with, which may
+                    # have been replaced while it was parked.
+                    await sandbox.modify(
+                        secrets={TOKEN_VAR: {"value": spec.claude_token}},
+                        policy=ModificationPolicy.NEXT_START,
+                    )
+                await sandbox.ensure_running()
         return MicrosandboxVm(sandbox)
 
     async def remove(self, name: str) -> None:
