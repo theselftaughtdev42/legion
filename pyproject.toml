@@ -1,19 +1,25 @@
 [project]
 name = "legion"
 version = "0.1.0"
-description = "Add your description here"
+description = "Refine ideas into specs with agents running in microVMs"
 readme = "README.md"
 authors = [
     { name = "Tim MacKay", email = "tim_mackay_git@fastmail.com" }
 ]
 requires-python = ">=3.14"
 dependencies = [
-    "microsandbox>=0.7.8",
+    "microsandbox>=0.8.7,<0.9",
+    "pydantic>=2.12",
 ]
 
 [project.scripts]
-legion = "legion:main"
+legion = "legion.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.13.0,<0.14.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
